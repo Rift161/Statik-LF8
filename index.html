@@ -747,7 +747,7 @@ const ST = [
 /* ---------- Statik LF 8: Projektrechnung (konkrete Lastkette Auftrag „Anliegerwohnung“, Startwert 69,9 kN) ---------- */
 const PJ = {
   ann: [
-    [String.raw`Stützweiten = Planmaße: Abfangträger und Unterzug $2 \times 5{,}00\,\text{m}$, Stahlbetondecke $2 \times 4{,}00\,\text{m}$. Achs- oder Lichtmaß und Auflagertiefe selbst prüfen (Tipp im Auftrag).`, true],
+    [String.raw`Stützweiten = Planmaße: Abfangträger $2 \times 5{,}12\,\text{m}$, Unterzug $2 \times 5{,}00\,\text{m}$, Stahlbetondecke $2 \times 4{,}00\,\text{m}$. Achs- oder Lichtmaß und Auflagertiefe selbst prüfen (Tipp im Auftrag).`, true],
     [String.raw`Länge Holzstütze Spitzboden $l = 2{,}40\,\text{m}$ angenommen (aus Schnitt A-A prüfen).`, true],
     [String.raw`Stahlstütze EG $l = 2{,}90\,\text{m}$ (lichte Höhe), Stahlbetonstütze KG $l = 3{,}00\,\text{m}$.`, true],
     [String.raw`Holzbalken laufen über den Abfangträger durch: Zweifeldträger $2 \times 4{,}12\,\text{m}$ (Feld 1 und 2 je $4{,}12\,\text{m}$).`, false],
@@ -759,12 +759,12 @@ const PJ = {
   plan: [
     ["2", "Holzstütze Spitzboden", "C24 12/12", "η = 0,595", String.raw`$N_{Ed} = 70{,}133\,\text{kN}$`],
     ["3", "Holzbalkendecke", "C24 10/20, e = 0,90 m", "η = 0,858 / η = 0,625", String.raw`$q_d = 22{,}798\,\text{kN/m}$`],
-    ["4", "Abfangträger", "HEA 180, S235", "η = 0,952 / η = 0,370", String.raw`$B = 145{,}481\,\text{kN}$`],
-    ["5", "Stahlstütze EG", "HEA 120, S235", "η = 0,760", String.raw`$N_{Ed} = 216{,}393\,\text{kN}$`],
+    ["4", "Abfangträger", "HEA 200, S235", "η = 0,759 / η = 0,305", String.raw`$B = 149{,}562\,\text{kN}$`],
+    ["5", "Stahlstütze EG", "HEA 120, S235", "η = 0,774", String.raw`$N_{Ed} = 220{,}474\,\text{kN}$`],
     ["6", "Stahlbetondecke", "18 cm, C25/30", "⌀10/20 · ⌀8/20", String.raw`$B = 59{,}910\,\text{kN/m}$`],
     ["7", "Unterzug", "25/30, C25/30", "nur Schnittgrößen", String.raw`$B = 390{,}256\,\text{kN}$`],
-    ["8", "Stahlbetonstütze KG", "25/25, C25/30", "4 ⌀12, Bü ⌀6/14", String.raw`$N_{Ed} = 612{,}977\,\text{kN}$`],
-    ["9", "Einzelfundament", "170/170/80", "η = 0,956", String.raw`$N_{Ed} = 691{,}007\,\text{kN}$, $\sigma_d = 239{,}103\,\text{kN/m}^2$`]
+    ["8", "Stahlbetonstütze KG", "25/25, C25/30", "4 ⌀12, Bü ⌀6/14", String.raw`$N_{Ed} = 617{,}058\,\text{kN}$`],
+    ["9", "Einzelfundament", "170/170/80", "η = 0,962", String.raw`$N_{Ed} = 695{,}088\,\text{kN}$, $\sigma_d = 240{,}515\,\text{kN/m}^2$`]
   ],
   et: [
     { nr: "2", t: "Holzstütze C24 12/12", tab: "holzst",
@@ -790,24 +790,24 @@ const PJ = {
       r: String.raw`10/20: Biegung $\eta = 0{,}858$ ✓ · Schub $\eta = 0{,}625$ ✓`,
       hint: String.raw`Mit $q_k = 1{,}5\,\text{kN/m}^2$ und $l = 4{,}12\,\text{m}$ reicht 10/18 nicht ($\eta = 1{,}060$). Alternative 12/18: $\eta = 0{,}883$.`,
       p: String.raw`$q_d = \dfrac{20{,}518\,\text{kN}}{0{,}90\,\text{m}} = 22{,}798\,\text{kN/m}$ → Abfangträger` },
-    { nr: "4", t: "Abfangträger HEA 180, S235", tab: "hea",
-      g: String.raw`Zweifeldträger $2 \times 5{,}00\,\text{m}$ (prüfen), Last aus den Holzbalken $22{,}798\,\text{kN/m}$, Eigenlast HEA 180 $g_k = 0{,}355\,\text{kN/m}$, $A_{vz} = 14{,}5\,\text{cm}^2$.`,
-      l: [String.raw`$q_d = 22{,}798\,\text{kN/m} + 1{,}35 \cdot 0{,}355\,\text{kN/m} = 23{,}277\,\text{kN/m}$`,
-        String.raw`$M_B = -0{,}125 \cdot 23{,}277\,\text{kN/m} \cdot (5{,}00\,\text{m})^2 = -72{,}741\,\text{kNm}$`,
-        String.raw`$\text{erf}\,W_{pl,y} = \dfrac{M_{Ed}}{f_y} = \dfrac{7274{,}100\,\text{kNcm}}{23{,}5\,\text{kN/cm}^2} = 309{,}536\,\text{cm}^3$ → HEA 160 ($W_{pl,y} = 245\,\text{cm}^3$) zu klein → HEA 180 ($W_{pl,y} = 325\,\text{cm}^3$)`,
-        String.raw`HEA 180: $M_{pl,Rd} = 325\,\text{cm}^3 \cdot 23{,}5\,\text{kN/cm}^2 = 76{,}375\,\text{kNm}$ → $\eta = \dfrac{72{,}741\,\text{kNm}}{76{,}375\,\text{kNm}} = 0{,}952$ ✓`,
-        String.raw`$V_B = 0{,}625 \cdot 23{,}277\,\text{kN/m} \cdot 5{,}00\,\text{m} = 72{,}741\,\text{kN}$; $V_{pl,Rd} = \dfrac{14{,}5\,\text{cm}^2 \cdot 23{,}5\,\text{kN/cm}^2}{\sqrt{3}} = 196{,}732\,\text{kN}$ → $\eta = 0{,}370$ ✓ (keine Interaktion, da $V_{Ed} \le 0{,}5 \cdot V_{pl,Rd}$)`],
-      r: String.raw`HEA 180: Biegung $\eta = 0{,}952$ ✓ · Querkraft $\eta = 0{,}370$ ✓`,
-      p: String.raw`$B = 1{,}25 \cdot 23{,}277\,\text{kN/m} \cdot 5{,}00\,\text{m} = 145{,}481\,\text{kN}$ → Stahlstütze EG` },
+    { nr: "4", t: "Abfangträger HEA 200, S235", tab: "hea",
+      g: String.raw`Zweifeldträger $2 \times 5{,}12\,\text{m}$, Last aus den Holzbalken $22{,}798\,\text{kN/m}$, Eigenlast HEA 200 $g_k = 0{,}423\,\text{kN/m}$, $A_{vz} = 18{,}1\,\text{cm}^2$.`,
+      l: [String.raw`$q_d = 22{,}798\,\text{kN/m} + 1{,}35 \cdot 0{,}423\,\text{kN/m} = 23{,}369\,\text{kN/m}$`,
+        String.raw`$M_B = -0{,}125 \cdot 23{,}369\,\text{kN/m} \cdot (5{,}12\,\text{m})^2 = -76{,}576\,\text{kNm}$`,
+        String.raw`$\text{erf}\,W_{pl,y} = \dfrac{M_{Ed}}{f_y} = \dfrac{7657{,}600\,\text{kNcm}}{23{,}5\,\text{kN/cm}^2} = 325{,}855\,\text{cm}^3$ → HEA 180 ($W_{pl,y} = 325\,\text{cm}^3$) zu klein → HEA 200 ($W_{pl,y} = 429{,}5\,\text{cm}^3$)`,
+        String.raw`HEA 200: $M_{pl,Rd} = 429{,}5\,\text{cm}^3 \cdot 23{,}5\,\text{kN/cm}^2 = 100{,}933\,\text{kNm}$ → $\eta = \dfrac{76{,}576\,\text{kNm}}{100{,}933\,\text{kNm}} = 0{,}759$ ✓`,
+        String.raw`$V_B = 0{,}625 \cdot 23{,}369\,\text{kN/m} \cdot 5{,}12\,\text{m} = 74{,}781\,\text{kN}$; $V_{pl,Rd} = \dfrac{18{,}1\,\text{cm}^2 \cdot 23{,}5\,\text{kN/cm}^2}{\sqrt{3}} = 245{,}576\,\text{kN}$ → $\eta = 0{,}305$ ✓ (keine Interaktion, da $V_{Ed} \le 0{,}5 \cdot V_{pl,Rd}$)`],
+      r: String.raw`HEA 200: Biegung $\eta = 0{,}759$ ✓ · Querkraft $\eta = 0{,}305$ ✓`,
+      p: String.raw`$B = 1{,}25 \cdot 23{,}369\,\text{kN/m} \cdot 5{,}12\,\text{m} = 149{,}562\,\text{kN}$ → Stahlstütze EG` },
     { nr: "5", t: "Stahlstütze EG HEA 120, S235", tab: "stahlst",
-      g: String.raw`Pendelstütze, $L_{cr} = 2{,}90\,\text{m}$, trägt Holzstütze ($70{,}133\,\text{kN}$) und Abfangträger ($145{,}481\,\text{kN}$). HEA 120: $A = 25{,}3\,\text{cm}^2$, $i_z = 3{,}02\,\text{cm}$, $g_k = 0{,}199\,\text{kN/m}$.`,
-      l: [String.raw`$N_{Ed} = 70{,}133\,\text{kN} + 145{,}481\,\text{kN} + 1{,}35 \cdot 0{,}199\,\text{kN/m} \cdot 2{,}90\,\text{m} = 216{,}393\,\text{kN}$`,
+      g: String.raw`Pendelstütze, $L_{cr} = 2{,}90\,\text{m}$, trägt Holzstütze ($70{,}133\,\text{kN}$) und Abfangträger ($149{,}562\,\text{kN}$). HEA 120: $A = 25{,}3\,\text{cm}^2$, $i_z = 3{,}02\,\text{cm}$, $g_k = 0{,}199\,\text{kN/m}$.`,
+      l: [String.raw`$N_{Ed} = 70{,}133\,\text{kN} + 149{,}562\,\text{kN} + 1{,}35 \cdot 0{,}199\,\text{kN/m} \cdot 2{,}90\,\text{m} = 220{,}474\,\text{kN}$`,
         String.raw`$h/b = 0{,}95 \le 1{,}2$ → Achse z–z Knicklinie c, $\alpha = 0{,}49$`,
         String.raw`$\bar{\lambda}_z = \dfrac{L_{cr}}{i_z \cdot \lambda_1} = \dfrac{290\,\text{cm}}{3{,}02\,\text{cm} \cdot 93{,}9} = 1{,}023$`,
         String.raw`$\Phi = 0{,}5 \cdot [1 + 0{,}49 \cdot (1{,}023 - 0{,}2) + 1{,}023^2] = 1{,}225$ → $\chi = \dfrac{1}{1{,}225 + \sqrt{1{,}225^2 - 1{,}023^2}} = 0{,}527$`,
         String.raw`$N_{b,Rd} = \dfrac{\chi \cdot A \cdot f_y}{\gamma_{M1}} = \dfrac{0{,}527 \cdot 25{,}3\,\text{cm}^2 \cdot 23{,}5\,\text{kN/cm}^2}{1{,}1} = 284{,}844\,\text{kN}$`],
-      r: String.raw`$\eta = \dfrac{216{,}393\,\text{kN}}{284{,}844\,\text{kN}} = 0{,}760 \le 1{,}0$ ✓ (HEA 100: $\eta = 1{,}137$, zu klein)`,
-      p: String.raw`$N_{Ed} = 216{,}393\,\text{kN}$ → Stahlbetonstütze KG` },
+      r: String.raw`$\eta = \dfrac{220{,}474\,\text{kN}}{284{,}844\,\text{kN}} = 0{,}774 \le 1{,}0$ ✓ (HEA 100: $\eta = 1{,}158$, zu klein)`,
+      p: String.raw`$N_{Ed} = 220{,}474\,\text{kN}$ → Stahlbetonstütze KG` },
     { nr: "6", t: "Stahlbetondecke 18 cm, C25/30", tab: "stbdecke",
       g: String.raw`Zweifeldträger $2 \times 4{,}00\,\text{m}$ (prüfen), Streifen $b = 1{,}00\,\text{m}$, $d = 15{,}5\,\text{cm}$. $g_k = 6{,}32\,\text{kN/m}^2$ (Lastaufstellung), $q_k = 1{,}5\,\text{kN/m}^2 + 0{,}8\,\text{kN/m}^2 = 2{,}3\,\text{kN/m}^2$.`,
       l: [String.raw`$g_d = 1{,}35 \cdot 6{,}32\,\text{kN/m}^2 = 8{,}532\,\text{kN/m}^2$ · $q_d = 1{,}5 \cdot 2{,}3\,\text{kN/m}^2 = 3{,}450\,\text{kN/m}^2$ → $g_d + q_d = 11{,}982\,\text{kN/m}^2$`,
@@ -829,29 +829,29 @@ const PJ = {
       hint: String.raw`Als Rechteck 25/30 nicht bemessbar ($d \approx 26\,\text{cm}$: $\mu = 0{,}815 > 0{,}296$) → Plattenbalken bzw. Höhe inkl. Decke klären. Gefragt sind nur die Schnittgrößen.`,
       p: String.raw`$B = 1{,}25 \cdot 62{,}441\,\text{kN/m} \cdot 5{,}00\,\text{m} = 390{,}256\,\text{kN}$ → Stahlbetonstütze KG` },
     { nr: "8", t: "Stahlbetonstütze KG 25/25, C25/30", tab: "stbst",
-      g: String.raw`Pendelstütze, $l_0 = 3{,}00\,\text{m}$, trägt Stahlstütze ($216{,}393\,\text{kN}$) und Unterzug ($390{,}256\,\text{kN}$), $d = 21{,}4\,\text{cm}$.`,
-      l: [String.raw`Eigenlast $1{,}35 \cdot 25\,\text{kN/m}^3 \cdot (0{,}25\,\text{m})^2 \cdot 3{,}00\,\text{m} = 6{,}328\,\text{kN}$ → $N_{Ed} = 216{,}393\,\text{kN} + 390{,}256\,\text{kN} + 6{,}328\,\text{kN} = 612{,}977\,\text{kN}$`,
-        String.raw`$i = 0{,}289 \cdot 25\,\text{cm} = 7{,}225\,\text{cm}$ → $\lambda = \dfrac{300\,\text{cm}}{7{,}225\,\text{cm}} = 41{,}522$; $n = \dfrac{N_{Ed}}{A_c \cdot f_{cd}} = \dfrac{612{,}977\,\text{kN}}{0{,}0625\,\text{m}^2 \cdot 14\,167\,\text{kN/m}^2} = 0{,}692$ → $\lambda_{lim} = \max(25;\ 16/\sqrt{0{,}692}) = 25{,}000$ → schlank`,
+      g: String.raw`Pendelstütze, $l_0 = 3{,}00\,\text{m}$, trägt Stahlstütze ($220{,}474\,\text{kN}$) und Unterzug ($390{,}256\,\text{kN}$), $d = 21{,}4\,\text{cm}$.`,
+      l: [String.raw`Eigenlast $1{,}35 \cdot 25\,\text{kN/m}^3 \cdot (0{,}25\,\text{m})^2 \cdot 3{,}00\,\text{m} = 6{,}328\,\text{kN}$ → $N_{Ed} = 220{,}474\,\text{kN} + 390{,}256\,\text{kN} + 6{,}328\,\text{kN} = 617{,}058\,\text{kN}$`,
+        String.raw`$i = 0{,}289 \cdot 25\,\text{cm} = 7{,}225\,\text{cm}$ → $\lambda = \dfrac{300\,\text{cm}}{7{,}225\,\text{cm}} = 41{,}522$; $n = \dfrac{N_{Ed}}{A_c \cdot f_{cd}} = \dfrac{617{,}058\,\text{kN}}{0{,}0625\,\text{m}^2 \cdot 14\,167\,\text{kN/m}^2} = 0{,}697$ → $\lambda_{lim} = \max(25;\ 16/\sqrt{0{,}697}) = 25{,}000$ → schlank`,
         String.raw`$e_i = \dfrac{300\,\text{cm}}{400} = 0{,}750\,\text{cm}$; $\dfrac{1}{r} = \dfrac{2 \cdot 2{,}175 \cdot 10^{-3}}{0{,}9 \cdot 0{,}214\,\text{m}} = 22{,}586 \cdot 10^{-3}\,\text{1/m}$ → $e_2 = 22{,}586 \cdot 10^{-3}\,\text{1/m} \cdot \dfrac{(3{,}00\,\text{m})^2}{10} = 2{,}033\,\text{cm}$`,
-        String.raw`$e_{tot} = 0{,}750\,\text{cm} + 2{,}033\,\text{cm} = 2{,}783\,\text{cm}$ → $M_{Ed} = 612{,}977\,\text{kN} \cdot 0{,}02783\,\text{m} = 17{,}059\,\text{kNm}$`,
-        String.raw`$\nu = -0{,}692$, $\mu = \dfrac{17{,}059\,\text{kNm}}{0{,}25\,\text{m} \cdot (0{,}25\,\text{m})^2 \cdot 14\,167\,\text{kN/m}^2} = 0{,}077$ → $\omega_{tot} \approx 0$ (im Interaktionsdiagramm prüfen) → Mindestbewehrung`,
-        String.raw`$A_{s,min} = \dfrac{0{,}15 \cdot 612{,}977\,\text{kN}}{43{,}478\,\text{kN/cm}^2} = 2{,}115\,\text{cm}^2$ → 4 ⌀12 = $4{,}524\,\text{cm}^2$`],
+        String.raw`$e_{tot} = 0{,}750\,\text{cm} + 2{,}033\,\text{cm} = 2{,}783\,\text{cm}$ → $M_{Ed} = 617{,}058\,\text{kN} \cdot 0{,}02783\,\text{m} = 17{,}173\,\text{kNm}$`,
+        String.raw`$\nu = -0{,}697$, $\mu = \dfrac{17{,}173\,\text{kNm}}{0{,}25\,\text{m} \cdot (0{,}25\,\text{m})^2 \cdot 14\,167\,\text{kN/m}^2} = 0{,}078$ → $\omega_{tot} \approx 0$ (im Interaktionsdiagramm prüfen) → Mindestbewehrung`,
+        String.raw`$A_{s,min} = \dfrac{0{,}15 \cdot 617{,}058\,\text{kN}}{43{,}478\,\text{kN/cm}^2} = 2{,}129\,\text{cm}^2$ → 4 ⌀12 = $4{,}524\,\text{cm}^2$`],
       r: String.raw`4 ⌀12, Bügel ⌀6/14 ✓`,
-      p: String.raw`$N_{Ed} = 612{,}977\,\text{kN}$ → Fundament` },
+      p: String.raw`$N_{Ed} = 617{,}058\,\text{kN}$ → Fundament` },
     { nr: "9", t: "Einzelfundament 170/170/80, C25/30", tab: "fund",
       g: String.raw`Zentrisch, $b = 1{,}70\,\text{m}$, $h_F = 0{,}80\,\text{m}$, Stütze 25/25, $\sigma_{Rd} = 250\,\text{kN/m}^2$.`,
-      l: [String.raw`Eigenlast $1{,}35 \cdot 25\,\text{kN/m}^3 \cdot (1{,}70\,\text{m})^2 \cdot 0{,}80\,\text{m} = 78{,}030\,\text{kN}$ → $N_{Ed,ges} = 612{,}977\,\text{kN} + 78{,}030\,\text{kN} = 691{,}007\,\text{kN}$`,
-        String.raw`$\sigma_{Ed} = \dfrac{691{,}007\,\text{kN}}{2{,}890\,\text{m}^2} = 239{,}103\,\text{kN/m}^2 \le 250\,\text{kN/m}^2$ → $\eta = 0{,}956$ ✓`,
+      l: [String.raw`Eigenlast $1{,}35 \cdot 25\,\text{kN/m}^3 \cdot (1{,}70\,\text{m})^2 \cdot 0{,}80\,\text{m} = 78{,}030\,\text{kN}$ → $N_{Ed,ges} = 617{,}058\,\text{kN} + 78{,}030\,\text{kN} = 695{,}088\,\text{kN}$`,
+        String.raw`$\sigma_{Ed} = \dfrac{695{,}088\,\text{kN}}{2{,}890\,\text{m}^2} = 240{,}515\,\text{kN/m}^2 \le 250\,\text{kN/m}^2$ → $\eta = 0{,}962$ ✓`,
         String.raw`$a = \dfrac{1{,}70\,\text{m} - 0{,}25\,\text{m}}{2} = 0{,}725\,\text{m}$; $f_{ctd} = \dfrac{0{,}7 \cdot 1{,}8\,\text{N/mm}^2}{1{,}5} = 0{,}840\,\text{N/mm}^2 = 840\,\text{kN/m}^2$`,
-        String.raw`erforderlich $\sqrt{\dfrac{3 \cdot 239{,}103\,\text{kN/m}^2}{840\,\text{kN/m}^2}} = 0{,}924$ ≤ vorhanden $\dfrac{0{,}85 \cdot 0{,}80\,\text{m}}{0{,}725\,\text{m}} = 0{,}938$ ✓`,
+        String.raw`erforderlich $\sqrt{\dfrac{3 \cdot 240{,}515\,\text{kN/m}^2}{840\,\text{kN/m}^2}} = 0{,}927$ ≤ vorhanden $\dfrac{0{,}85 \cdot 0{,}80\,\text{m}}{0{,}725\,\text{m}} = 0{,}938$ ✓`,
         String.raw`$A_{s,min}$ (falls gefordert, $d \approx 74\,\text{cm}$) $= 0{,}26 \cdot \dfrac{2{,}6\,\text{N/mm}^2}{500\,\text{N/mm}^2} \cdot 100\,\text{cm} \cdot 74\,\text{cm} = 10{,}005\,\text{cm}^2\text{/m}$, Formel mit der Lehrkraft klären`],
-      r: String.raw`Sohldruck $\eta = 0{,}956$ ✓ · Lastausbreitung ✓`,
-      p: String.raw`$N_{Ed} = 691{,}007\,\text{kN}$, $\sigma_d = 239{,}103\,\text{kN/m}^2$ → Lastenplan` }
+      r: String.raw`Sohldruck $\eta = 0{,}962$ ✓ · Lastausbreitung ✓`,
+      p: String.raw`$N_{Ed} = 695{,}088\,\text{kN}$, $\sigma_d = 240{,}515\,\text{kN/m}^2$ → Lastenplan` }
   ]
 };
 const stChk = '<span class="st-chk">prüfen</span>';
 function stProjekt() {
-  const chain = ["69,900 kN", "70,133 kN", "22,798 kN/m", "145,481 kN", "216,393 kN", "59,910 kN/m", "390,256 kN", "612,977 kN", "691,007 kN"];
+  const chain = ["69,900 kN", "70,133 kN", "22,798 kN/m", "149,562 kN", "220,474 kN", "59,910 kN/m", "390,256 kN", "617,058 kN", "695,088 kN"];
   return `<div class="st-grid">
     <section class="st-card"><h2 class="st-h">Annahmen</h2><ul class="st-ann">${PJ.ann.map(a => `<li>${stIl(a[0])}${a[1] ? " " + stChk : ""}</li>`).join("")}</ul></section>
     <section class="st-card"><h2 class="st-h">Lastkette</h2><div class="st-chain">${chain.map(c => `<span>${c}</span>`).join("<i>→</i>")}</div><p class="st-cap">Startwert aus Frilo: Auflager der Firstpfette ohne Eigenlast der Stütze. Ändert sich eine Annahme, ändern sich alle folgenden Werte.</p></section>
