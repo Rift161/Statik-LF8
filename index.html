@@ -532,28 +532,28 @@ const ST = [
     id: "holzdecke", nr: "3", short: "Holzbalkendecke", eb: "Etappe 3 · Holz C24 · Biegung und Schub", title: "Holzbalkendecke.",
     lead: "Laufen die Balken über den Abfangträger durch oder sind sie gestoßen? Das entscheidet die Last auf den Träger.",
     svg: () => svgTwoSpan("holz"), cap: "Durchlaufender Balken: Das Stützmoment über B ist das größte Moment, B bekommt 1,25 · q · l.",
-    check: ["Zweifeldträger (durchlaufend) oder zwei Einfeldträger", String.raw`$g_k \cdot e$ und Nutzlast A2 $q_k = 1{,}5$ kN/m²`, String.raw`$M_B$, $V_B$`, "Biegung und Schub", String.raw`$B / e$ in kN/m → Abfangträger`],
+    check: ["Zweifeldträger (durchlaufend) oder zwei Einfeldträger", String.raw`$g_k \cdot e$ und Nutzlast A2 $q_k = 1{,}5$ kN/m²`, String.raw`$M_B$, $V_B$`, "Biegung und Schub", String.raw`$B / e$ in kN/m, getrennt nach $g_d$ und $q_d$ → Abfangträger`],
     steps: [
       ["System", String.raw`Durchlaufend: Zweifeldträger mit $B = 1{,}25\,q\,l$. Gestoßen: zwei Einfeldträger mit $B = q\,l$.`],
       ["Nutzlast", "DIN EN 1991-1-1/NA: Der Dachboden wird ausgebaut, also Wohnraum = Kategorie A2 (A1 mit 1,0 kN/m² nur für nicht ausgebaute Spitzböden).", String.raw`q_k = 1{,}5\ \text{kN/m}^2`],
-      ["Lasten je Balken", "", String.raw`q_d = 1{,}35 \cdot g_k \cdot e + 1{,}5 \cdot q_k \cdot e`],
+      ["Lasten je Balken", "g- und q-Anteil getrennt aufschreiben, sie werden getrennt weitergegeben.", String.raw`g_d = 1{,}35 \cdot g_k \cdot e \qquad q_d = 1{,}5 \cdot q_k \cdot e`],
       ["Schnittgrößen", "", String.raw`M_B = -0{,}125 \cdot q_d \cdot l^2 \qquad V_B = 0{,}625 \cdot q_d \cdot l`],
       ["Modifikationsbeiwert", "Nutzlast ist mittel.", String.raw`k_{mod} = 0{,}8`],
       ["Biegung", "", String.raw`\frac{M_{Ed} / W}{k_{mod} \cdot f_{m,k} / \gamma_M} \le 1{,}0 \qquad W = \frac{b \cdot h^2}{6}`],
       ["Schub", "", String.raw`\tau_d = \frac{1{,}5 \cdot V_{Ed}}{k_{cr} \cdot b \cdot h} \le f_{v,d} = \frac{k_{mod} \cdot f_{v,k}}{\gamma_M}`],
       ["Gebrauchstauglichkeit", "Laut Auftrag entfallen. Weil der Dachboden ausgebaut wird, mit der Lehrkraft klären, ob die Durchbiegung doch nachzuweisen ist."],
-      ["Weitergabe", "Auflagerkraft je Balken durch den Balkenabstand teilen.", String.raw`q_{d,\text{Träger}} = \frac{B}{e}`]
+      ["Weitergabe", String.raw`Auflagerkraft je Balken durch den Balkenabstand teilen, $g$- und $q$-Anteil getrennt. Den $q$-Anteil als Differenz bilden, dann stimmt die Summe trotz Rundung.`, String.raw`q_{d,\text{Träger}} = \frac{B}{e} \qquad g_{d,\text{Träger}} = \frac{1{,}25 \cdot g_d \cdot l}{e} \qquad q_{d,\text{Träger}} - g_{d,\text{Träger}}`]
     ],
     ex: {
       g: String.raw`C24, 10/18, $e = 0{,}80\,\text{m}$, Zweifeldträger $2 \times 3{,}80\,\text{m}$ über einem Stahlträger, $g_k = 1{,}40\,\text{kN/m}^2$ (inkl. Balken), Dachboden wird ausgebaut.`,
       l: [String.raw`$g_k = 1{,}40\,\text{kN/m}^2 \cdot 0{,}80\,\text{m} = 1{,}120\,\text{kN/m}$ · $q_k = 1{,}5\,\text{kN/m}^2 \cdot 0{,}80\,\text{m} = 1{,}200\,\text{kN/m}$ (A2, ausgebauter Dachboden)`,
-        String.raw`$q_d = 1{,}35 \cdot 1{,}120\,\text{kN/m} + 1{,}5 \cdot 1{,}200\,\text{kN/m} = 3{,}312\,\text{kN/m}$`,
+        String.raw`$g_d = 1{,}35 \cdot 1{,}120\,\text{kN/m} = 1{,}512\,\text{kN/m}$ · $q_d = 1{,}5 \cdot 1{,}200\,\text{kN/m} = 1{,}800\,\text{kN/m}$ → $g_d + q_d = 3{,}312\,\text{kN/m}$`,
         String.raw`$M_B = -0{,}125 \cdot 3{,}312\,\text{kN/m} \cdot (3{,}80\,\text{m})^2 = -5{,}978\,\text{kNm}$`,
         String.raw`10/18: $W = \dfrac{10\,\text{cm} \cdot (18\,\text{cm})^2}{6} = 540{,}000\,\text{cm}^3$ → $\sigma_{m,d} = \dfrac{5\,978\,000\,\text{Nmm}}{540\,000\,\text{mm}^3} = 11{,}070\,\text{N/mm}^2$; $f_{m,d} = \dfrac{0{,}8 \cdot 24\,\text{N/mm}^2}{1{,}3} = 14{,}769\,\text{N/mm}^2$ → $\eta = 0{,}750$ ✓`,
         String.raw`$V_B = 0{,}625 \cdot 3{,}312\,\text{kN/m} \cdot 3{,}80\,\text{m} = 7{,}866\,\text{kN}$ → $\tau_d = \dfrac{1{,}5 \cdot 7866\,\text{N}}{0{,}5 \cdot 100\,\text{mm} \cdot 180\,\text{mm}} = 1{,}311\,\text{N/mm}^2$; $f_{v,d} = \dfrac{0{,}8 \cdot 4{,}0\,\text{N/mm}^2}{1{,}3} = 2{,}462\,\text{N/mm}^2$ → $\eta = 0{,}532$ ✓`,
         String.raw`$B = 1{,}25 \cdot 3{,}312\,\text{kN/m} \cdot 3{,}80\,\text{m} = 15{,}732\,\text{kN}$ je Balken`],
-      r: String.raw`$q_d = \dfrac{B}{e} = \dfrac{15{,}732\,\text{kN}}{0{,}80\,\text{m}} = 19{,}665\,\text{kN/m}$ auf den Abfangträger`,
-      p: String.raw`$q_d = 19{,}665\,\text{kN/m}$ → Abfangträger HEA`
+      r: String.raw`$q_d = \dfrac{15{,}732\,\text{kN}}{0{,}80\,\text{m}} = 19{,}665\,\text{kN/m}$, davon $g_d = \dfrac{1{,}25 \cdot 1{,}512\,\text{kN/m} \cdot 3{,}80\,\text{m}}{0{,}80\,\text{m}} = 8{,}978\,\text{kN/m}$ und $q_d = 19{,}665\,\text{kN/m} - 8{,}978\,\text{kN/m} = 10{,}687\,\text{kN/m}$ auf den Abfangträger`,
+      p: String.raw`$g_d = 8{,}978\,\text{kN/m}$, $q_d = 10{,}687\,\text{kN/m}$ → Abfangträger HEA`
     },
     tip: String.raw`Gestoßene Balken liefern nur $B = q \cdot l = 3{,}312\,\text{kN/m} \cdot 3{,}80\,\text{m} = 12{,}586\,\text{kN}$ je Balken. Im Kolloquium genau diese Unterscheidung begründen.`,
     f: ["zf-mb", "zf-v", "zf-b", "w-re", "h-tau", "h-fd"]
@@ -565,8 +565,8 @@ const ST = [
     check: ["Zweifeldträger, Auflagermitten", "Last aus der Decke + Eigenlast Profil", String.raw`$M_B$, $V_B$`, String.raw`$M_{pl,Rd}$ und $V_{pl,Rd}$`, String.raw`$B$ → Stahlstütze EG`],
     steps: [
       ["System", "Zweifeldträger, Stützweite über die Auflagermitten begründen."],
-      ["Lasten", "Profil schätzen, Eigenlast ergänzen, dann prüfen.", String.raw`q_d = q_{d,\text{Decke}} + 1{,}35 \cdot g_{\text{Profil}}`],
-      ["Schnittgrößen", "", String.raw`M_B = -0{,}125\,q_d\,l^2 \qquad V_B = 0{,}625\,q_d\,l \qquad B = 1{,}25\,q_d\,l`],
+      ["Lasten", "Profil schätzen, Eigenlast zum g-Anteil der Decke addieren, dann prüfen.", String.raw`g_d = g_{d,\text{Decke}} + 1{,}35 \cdot g_{\text{Profil}} \qquad q_d = q_{d,\text{Decke}}`],
+      ["Schnittgrößen", String.raw`$M_B$, $V_B$ und $B$ mit Volllast in beiden Feldern ($q_{d,ges} = g_d + q_d$). $M_F$ mit feldweiser Nutzlast, beim Zweifeldträger mit Gleichlast kleiner als $|M_B|$.`, String.raw`M_B = -0{,}125\,q_{d,ges}\,l^2 \qquad M_F = (0{,}070\,g_d + 0{,}096\,q_d)\,l^2 \qquad V_B = 0{,}625\,q_{d,ges}\,l \qquad B = 1{,}25\,q_{d,ges}\,l`],
       ["Profilwahl", "Profil aus der Profiltabelle. HEA in S235 unter Biegung ist Querschnittsklasse 1.", String.raw`\text{erf}\,W_{pl,y} = \frac{M_{Ed} \cdot \gamma_{M0}}{f_y}`],
       ["Biegung", "", String.raw`\frac{M_{Ed}}{M_{pl,Rd}} \le 1{,}0 \qquad M_{pl,Rd} = \frac{W_{pl,y} \cdot f_y}{\gamma_{M0}}`],
       ["Querkraft", String.raw`Bei $V_{Ed} \le 0{,}5 \cdot V_{pl,Rd}$ keine Interaktion.`, String.raw`V_{pl,Rd} = \frac{A_{vz} \cdot f_y}{\sqrt{3} \cdot \gamma_{M0}}`],
@@ -575,9 +575,10 @@ const ST = [
       ["Weitergabe", String.raw`$B$ an die Stahlstütze EG.`]
     ],
     ex: {
-      g: String.raw`HEA-Träger S235, Zweifeldträger $2 \times 4{,}50\,\text{m}$, $q_d = 19{,}665\,\text{kN/m}$ aus Etappe 3.`,
-      l: [String.raw`Schätzung HEA 160 (30,4 kg/m): $q_d = 19{,}665\,\text{kN/m} + 1{,}35 \cdot 0{,}304\,\text{kN/m} = 20{,}075\,\text{kN/m}$`,
-        String.raw`$M_B = -0{,}125 \cdot 20{,}075\,\text{kN/m} \cdot (4{,}50\,\text{m})^2 = -50{,}815\,\text{kNm}$`,
+      g: String.raw`HEA-Träger S235, Zweifeldträger $2 \times 4{,}50\,\text{m}$, aus Etappe 3 $g_d = 8{,}978\,\text{kN/m}$ und $q_d = 10{,}687\,\text{kN/m}$.`,
+      l: [String.raw`Schätzung HEA 160 (30,4 kg/m): $g_d = 8{,}978\,\text{kN/m} + 1{,}35 \cdot 0{,}304\,\text{kN/m} = 9{,}388\,\text{kN/m}$ · $q_d = 10{,}687\,\text{kN/m}$ → $q_{d,ges} = 9{,}388\,\text{kN/m} + 10{,}687\,\text{kN/m} = 20{,}075\,\text{kN/m}$`,
+        String.raw`$M_B = -0{,}125 \cdot 20{,}075\,\text{kN/m} \cdot (4{,}50\,\text{m})^2 = -50{,}815\,\text{kNm}$ (maßgebend)`,
+        String.raw`$M_F = (0{,}070 \cdot 9{,}388\,\text{kN/m} + 0{,}096 \cdot 10{,}687\,\text{kN/m}) \cdot (4{,}50\,\text{m})^2 = 34{,}083\,\text{kNm}$ < $|M_B|$`,
         String.raw`$\text{erf}\,W_{pl,y} = \dfrac{M_{Ed}}{f_y} = \dfrac{5081{,}500\,\text{kNcm}}{23{,}5\,\text{kN/cm}^2} = 216{,}234\,\text{cm}^3$ → HEA 140 ($W_{pl,y} = 173{,}5\,\text{cm}^3$) zu klein`,
         String.raw`HEA 160: $M_{pl,Rd} = 245\,\text{cm}^3 \cdot 23{,}5\,\text{kN/cm}^2 = 57{,}575\,\text{kNm}$ → $\eta = \dfrac{50{,}815\,\text{kNm}}{57{,}575\,\text{kNm}} = 0{,}883$ ✓`,
         String.raw`$V_B = 0{,}625 \cdot 20{,}075\,\text{kN/m} \cdot 4{,}50\,\text{m} = 56{,}461\,\text{kN}$; $V_{pl,Rd} = \dfrac{13{,}2\,\text{cm}^2 \cdot 23{,}5\,\text{kN/cm}^2}{\sqrt{3}} = 179{,}094\,\text{kN}$ → $\eta = 0{,}315$ ✓ (keine Interaktion, da $V_{Ed} \le 0{,}5 \cdot V_{pl,Rd}$)`],
@@ -585,7 +586,7 @@ const ST = [
       p: String.raw`$B = 112{,}922\,\text{kN}$ → Stahlstütze EG`
     },
     tip: String.raw`Eigenlast vergessen oder $W_{el}$ mit $W_{pl}$ verwechselt. HEA 160: $h = 152$ mm, $A = 38{,}8$ cm², $I_y = 1673$ cm⁴, $W_{pl,y} = 245$ cm³, $A_{vz} = 13{,}2$ cm².`,
-    f: ["zf-mb", "s-mpl", "s-vpl", "zf-b"]
+    f: ["zf-mb", "zf-mf", "s-mpl", "s-vpl", "zf-b"]
   },
   {
     id: "stahlst", nr: "5", short: "Stahlstütze", eb: "Etappe 5 · Stahl S235 · Ersatzstabverfahren", title: "Stahlstütze EG.",
@@ -781,7 +782,7 @@ const PJ = {
       g: String.raw`Zweifeldträger $2 \times 4{,}12\,\text{m}$, $e = 0{,}90\,\text{m}$, Aufbau aus der Lastaufstellung $1{,}619\,\text{kN/m}^2$ abzüglich Balken 10/18, neu Balken 10/20 mit $\gamma = 4{,}2\,\text{kN/m}^3$, Dachboden wird ausgebaut: A2 $q_k = 1{,}5\,\text{kN/m}^2$, $k_{mod} = 0{,}8$.`,
       l: [String.raw`Balken alt herausrechnen: $\dfrac{5{,}0\,\text{kN/m}^3 \cdot 0{,}10\,\text{m} \cdot 0{,}18\,\text{m}}{0{,}90\,\text{m}} = 0{,}100\,\text{kN/m}^2$ → Aufbau $1{,}619\,\text{kN/m}^2 - 0{,}100\,\text{kN/m}^2 = 1{,}519\,\text{kN/m}^2$`,
         String.raw`$g_k = 1{,}519\,\text{kN/m}^2 \cdot 0{,}90\,\text{m} + 4{,}2\,\text{kN/m}^3 \cdot 0{,}10\,\text{m} \cdot 0{,}20\,\text{m} = 1{,}367\,\text{kN/m} + 0{,}084\,\text{kN/m} = 1{,}451\,\text{kN/m}$ · $q_k = 1{,}5\,\text{kN/m}^2 \cdot 0{,}90\,\text{m} = 1{,}350\,\text{kN/m}$`,
-        String.raw`$q_d = 1{,}35 \cdot 1{,}451\,\text{kN/m} + 1{,}5 \cdot 1{,}350\,\text{kN/m} = 3{,}984\,\text{kN/m}$`,
+        String.raw`$g_d = 1{,}35 \cdot 1{,}451\,\text{kN/m} = 1{,}959\,\text{kN/m}$ · $q_d = 1{,}5 \cdot 1{,}350\,\text{kN/m} = 2{,}025\,\text{kN/m}$ → $g_d + q_d = 3{,}984\,\text{kN/m}$`,
         String.raw`$M_B = -0{,}125 \cdot 3{,}984\,\text{kN/m} \cdot (4{,}12\,\text{m})^2 = -8{,}453\,\text{kNm}$`,
         String.raw`10/18: $W = 540{,}000\,\text{cm}^3$ → $\sigma_{m,d} = \dfrac{8\,453\,000\,\text{Nmm}}{540\,000\,\text{mm}^3} = 15{,}654\,\text{N/mm}^2 > f_{m,d} = 14{,}769\,\text{N/mm}^2$ → $\eta = 1{,}060$ ✗ → 10/20`,
         String.raw`10/20: $W = \dfrac{10\,\text{cm} \cdot (20\,\text{cm})^2}{6} = 666{,}667\,\text{cm}^3$ → $\sigma_{m,d} = \dfrac{8\,453\,000\,\text{Nmm}}{666\,667\,\text{mm}^3} = 12{,}679\,\text{N/mm}^2$; $f_{m,d} = \dfrac{0{,}8 \cdot 24\,\text{N/mm}^2}{1{,}3} = 14{,}769\,\text{N/mm}^2$ → $\eta = 0{,}858$ ✓`,
@@ -789,11 +790,12 @@ const PJ = {
         String.raw`$B = 1{,}25 \cdot 3{,}984\,\text{kN/m} \cdot 4{,}12\,\text{m} = 20{,}518\,\text{kN}$ je Balken`],
       r: String.raw`10/20: Biegung $\eta = 0{,}858$ ✓ · Schub $\eta = 0{,}625$ ✓`,
       hint: String.raw`Mit $q_k = 1{,}5\,\text{kN/m}^2$ und $l = 4{,}12\,\text{m}$ reicht 10/18 nicht ($\eta = 1{,}060$). Alternative 12/18: $\eta = 0{,}883$.`,
-      p: String.raw`$q_d = \dfrac{20{,}518\,\text{kN}}{0{,}90\,\text{m}} = 22{,}798\,\text{kN/m}$ → Abfangträger` },
+      p: String.raw`$q_d = \dfrac{20{,}518\,\text{kN}}{0{,}90\,\text{m}} = 22{,}798\,\text{kN/m}$, davon $g_d = \dfrac{1{,}25 \cdot 1{,}959\,\text{kN/m} \cdot 4{,}12\,\text{m}}{0{,}90\,\text{m}} = 11{,}210\,\text{kN/m}$ und $q_d = 22{,}798\,\text{kN/m} - 11{,}210\,\text{kN/m} = 11{,}588\,\text{kN/m}$ → Abfangträger` },
     { nr: "4", t: "Abfangträger HEA 200, S235", tab: "hea",
-      g: String.raw`Zweifeldträger $2 \times 5{,}12\,\text{m}$, Last aus den Holzbalken $22{,}798\,\text{kN/m}$, Eigenlast HEA 200 $g_k = 0{,}423\,\text{kN/m}$, $A_{vz} = 18{,}1\,\text{cm}^2$.`,
-      l: [String.raw`$q_d = 22{,}798\,\text{kN/m} + 1{,}35 \cdot 0{,}423\,\text{kN/m} = 23{,}369\,\text{kN/m}$`,
-        String.raw`$M_B = -0{,}125 \cdot 23{,}369\,\text{kN/m} \cdot (5{,}12\,\text{m})^2 = -76{,}576\,\text{kNm}$`,
+      g: String.raw`Zweifeldträger $2 \times 5{,}12\,\text{m}$, Last aus den Holzbalken $g_d = 11{,}210\,\text{kN/m}$ und $q_d = 11{,}588\,\text{kN/m}$, Eigenlast HEA 200 $g_k = 0{,}423\,\text{kN/m}$, $A_{vz} = 18{,}1\,\text{cm}^2$.`,
+      l: [String.raw`$g_d = 11{,}210\,\text{kN/m} + 1{,}35 \cdot 0{,}423\,\text{kN/m} = 11{,}781\,\text{kN/m}$ · $q_d = 11{,}588\,\text{kN/m}$ → $q_{d,ges} = 11{,}781\,\text{kN/m} + 11{,}588\,\text{kN/m} = 23{,}369\,\text{kN/m}$`,
+        String.raw`$M_B = -0{,}125 \cdot 23{,}369\,\text{kN/m} \cdot (5{,}12\,\text{m})^2 = -76{,}576\,\text{kNm}$ (maßgebend)`,
+        String.raw`$M_F = (0{,}070 \cdot 11{,}781\,\text{kN/m} + 0{,}096 \cdot 11{,}588\,\text{kN/m}) \cdot (5{,}12\,\text{m})^2 = 50{,}780\,\text{kNm}$ < $|M_B|$`,
         String.raw`$\text{erf}\,W_{pl,y} = \dfrac{M_{Ed}}{f_y} = \dfrac{7657{,}600\,\text{kNcm}}{23{,}5\,\text{kN/cm}^2} = 325{,}855\,\text{cm}^3$ → HEA 180 ($W_{pl,y} = 325\,\text{cm}^3$) zu klein → HEA 200 ($W_{pl,y} = 429{,}5\,\text{cm}^3$)`,
         String.raw`HEA 200: $M_{pl,Rd} = 429{,}5\,\text{cm}^3 \cdot 23{,}5\,\text{kN/cm}^2 = 100{,}933\,\text{kNm}$ → $\eta = \dfrac{76{,}576\,\text{kNm}}{100{,}933\,\text{kNm}} = 0{,}759$ ✓`,
         String.raw`$V_B = 0{,}625 \cdot 23{,}369\,\text{kN/m} \cdot 5{,}12\,\text{m} = 74{,}781\,\text{kN}$; $V_{pl,Rd} = \dfrac{18{,}1\,\text{cm}^2 \cdot 23{,}5\,\text{kN/cm}^2}{\sqrt{3}} = 245{,}576\,\text{kN}$ → $\eta = 0{,}305$ ✓ (keine Interaktion, da $V_{Ed} \le 0{,}5 \cdot V_{pl,Rd}$)`],
